@@ -1,0 +1,25 @@
+
+name: Verify Cloud Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Check Java
+        run: java -version
+
+      - name: Verify runner
+        run: echo "Web2App Cloud Build Engine is ready!"
